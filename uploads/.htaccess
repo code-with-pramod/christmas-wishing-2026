@@ -1,0 +1,8 @@
+Options -Indexes
+<FilesMatch "\.(php|phtml|php3|php4|php5|phps|cgi|pl|py|sh)$">
+  Order Allow,Deny
+  Deny from all
+  <IfModule mod_authz_core.c>
+    Require all denied
+  </IfModule>
+</FilesMatch>

@@ -1,0 +1,24 @@
+{
+  "name": "Merry Christmas 2026 Wishes & Greeting Cards",
+  "short_name": "Christmas 2026",
+  "description": "Create personalized Merry Christmas 2026 greeting cards, browse wishes in English & Hindi, HD holiday images, and festive games.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#071B33",
+  "theme_color": "#C62828",
+  "orientation": "portrait-primary",
+  "icons": [
+    {
+      "src": "/assets/images/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "/assets/images/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
+}

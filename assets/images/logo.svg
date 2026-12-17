@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 280 60" width="280" height="60" role="img" aria-label="Christmas Wishes 2026">
+  <defs>
+    <linearGradient id="goldGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#FDE68A"/>
+      <stop offset="100%" stop-color="#F5C542"/>
+    </linearGradient>
+  </defs>
+  <rect x="4" y="6" width="48" height="48" rx="12" fill="#C62828"/>
+  <polygon points="28,15 16,33 40,33" fill="#14532D"/>
+  <polygon points="28,23 13,43 43,43" fill="#166534"/>
+  <rect x="25" y="43" width="6" height="6" fill="#92400E"/>
+  <polygon points="28,10 29.8,14.2 34.4,14.5 30.8,17.4 32,21.8 28,19.3 24,21.8 25.2,17.4 21.6,14.5 26.2,14.2" fill="url(#goldGrad)"/>
+  <text x="64" y="30" font-family="Georgia, serif" font-size="21" font-weight="700" fill="#FFFFFF">Merry Christmas</text>
+  <text x="64" y="48" font-family="system-ui, sans-serif" font-size="12" font-weight="600" letter-spacing="2.5" fill="#F5C542">2026 WISHES &amp; CARDS</text>
+</svg>

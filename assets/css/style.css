@@ -1,0 +1,709 @@
+:root {
+  --xmas-red: #C62828;
+  --xmas-red-dark: #8E1B1B;
+  --xmas-green: #14532D;
+  --xmas-gold: #F5C542;
+  --xmas-dark: #071B33;
+  --xmas-text: #F8FAFC;
+  --radius: 18px;
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+html, body {
+  margin: 0;
+  padding: 0;
+  width: 100%;
+  max-width: 100vw;
+  overflow-x: hidden;
+  font-family: system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+  background: radial-gradient(circle at top, #7F1D1D 0%, #071B33 55%, #04101F 100%);
+  color: var(--xmas-text);
+  min-height: 100vh;
+}
+h1, h2, h3 { font-family: Georgia, 'Times New Roman', serif; margin-top: 0; }
+img { max-width: 100%; height: auto; display: block; }
+a { color: var(--xmas-gold); text-decoration: none; }
+
+/* Full-screen Canvases (properly layered, never block clicks) */
+.snowfall-canvas, .confetti-canvas {
+  position: fixed;
+  inset: 0;
+  width: 100vw;
+  height: 100vh;
+  pointer-events: none;
+  z-index: 30;
+}
+.confetti-canvas { z-index: 95; }
+
+/* Twinkling Christmas Lights fixed cleanly at top */
+.christmas-lights {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  display: flex;
+  justify-content: space-around;
+  align-items: flex-start;
+  padding: 4px 6px 6px;
+  background: linear-gradient(180deg, rgba(7,27,51,.92), transparent);
+  pointer-events: none;
+  z-index: 60;
+}
+.bulb {
+  width: 10px;
+  height: 14px;
+  border-radius: 50% 50% 60% 60%;
+  display: inline-block;
+  animation: bulbGlow 1.5s ease-in-out infinite alternate;
+}
+.bulb-0 { background: #EF4444; box-shadow: 0 0 12px #EF4444; }
+.bulb-1 { background: #F5C542; box-shadow: 0 0 12px #F5C542; animation-delay: .35s; }
+.bulb-2 { background: #22C55E; box-shadow: 0 0 12px #22C55E; animation-delay: .7s; }
+.bulb-3 { background: #38BDF8; box-shadow: 0 0 12px #38BDF8; animation-delay: 1.05s; }
+@keyframes bulbGlow { from { opacity: .4; transform: scale(.88); } to { opacity: 1; transform: scale(1.12); } }
+
+/* Smooth Flying Santa (contained within viewport, properly scaled) */
+.flying-santa {
+  position: fixed;
+  top: 54px;
+  left: 0;
+  font-size: clamp(20px, 4vw, 30px);
+  pointer-events: none;
+  z-index: 40;
+  white-space: nowrap;
+  filter: drop-shadow(0 4px 10px rgba(0,0,0,.45));
+  animation: flySantaSmooth 20s linear infinite;
+}
+@keyframes flySantaSmooth {
+  0% { transform: translate3d(-110%, 0, 0); opacity: 0; }
+  8% { opacity: 1; }
+  50% { transform: translate3d(50vw, -14px, 0); }
+  92% { opacity: 1; }
+  100% { transform: translate3d(115vw, 8px, 0); opacity: 0; }
+}
+
+/* Floating Audio & Language Controls (Zero Navbar) */
+.floating-controls {
+  position: fixed;
+  top: 26px;
+  right: 12px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  z-index: 90;
+}
+.float-pill {
+  background: rgba(7, 27, 51, 0.85);
+  color: #fff;
+  border: 1.5px solid var(--xmas-gold);
+  border-radius: 999px;
+  padding: 6px 12px;
+  font-size: 13px;
+  font-weight: 700;
+  cursor: pointer;
+  backdrop-filter: blur(6px);
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+}
+.float-pill[aria-pressed="true"] {
+  background: var(--xmas-gold);
+  color: var(--xmas-dark);
+}
+.float-lang {
+  display: flex;
+  background: rgba(7, 27, 51, 0.85);
+  border: 1.5px solid rgba(245, 197, 66, 0.55);
+  border-radius: 999px;
+  overflow: hidden;
+  backdrop-filter: blur(6px);
+}
+.float-lang a {
+  color: #E2E8F0;
+  font-size: 12px;
+  font-weight: 700;
+  padding: 6px 10px;
+}
+.float-lang a.active {
+  background: var(--xmas-red);
+  color: #fff;
+}
+
+/* STAGE 1: SURPRISE GIFT BOX OVERLAY */
+.surprise-overlay {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 72px 16px 32px;
+  position: relative;
+  z-index: 50;
+  transition: opacity .55s ease, transform .55s ease;
+}
+.surprise-overlay.opening {
+  opacity: 0;
+  transform: scale(1.06);
+  pointer-events: none;
+}
+.surprise-card {
+  width: 100%;
+  max-width: 500px;
+  text-align: center;
+  background: rgba(7, 27, 51, 0.78);
+  border: 2px solid rgba(245, 197, 66, 0.65);
+  border-radius: 26px;
+  padding: 32px 22px;
+  box-shadow: 0 24px 64px rgba(0, 0, 0, 0.55), inset 0 0 32px rgba(245, 197, 66, 0.08);
+  backdrop-filter: blur(10px);
+}
+.surprise-stars { font-size: 24px; margin-bottom: 10px; animation: pulseGentle 2s infinite alternate; }
+.surprise-from-tag {
+  display: inline-block;
+  background: rgba(198, 40, 40, 0.9);
+  color: #FEF08A;
+  font-size: 13px;
+  font-weight: 800;
+  padding: 6px 16px;
+  border-radius: 999px;
+  margin: 0 0 14px;
+  letter-spacing: 0.5px;
+}
+.surprise-heading {
+  font-size: clamp(1.5rem, 5vw, 2.2rem);
+  color: #FFFFFF;
+  line-height: 1.3;
+  margin: 0 0 20px;
+}
+.glow-name {
+  color: var(--xmas-gold);
+  text-shadow: 0 0 18px rgba(245, 197, 66, 0.75);
+}
+.opening-name-box {
+  margin: 0 auto 22px;
+  max-width: 360px;
+}
+.opening-name-box input {
+  width: 100%;
+  padding: 14px 18px;
+  border-radius: 999px;
+  border: 2px solid var(--xmas-gold);
+  background: rgba(255, 255, 255, 0.96);
+  color: #071B33;
+  font-size: 16px;
+  font-weight: 700;
+  text-align: center;
+  outline: none;
+  box-shadow: 0 0 20px rgba(245, 197, 66, 0.35);
+}
+.opening-name-box input:focus {
+  box-shadow: 0 0 28px rgba(245, 197, 66, 0.7);
+}
+
+/* Mega Bouncing Gift Box Button */
+.gift-box-stage {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  margin: 10px 0 18px;
+}
+.gift-pulse-ring {
+  position: absolute;
+  width: 175px;
+  height: 175px;
+  border-radius: 50%;
+  border: 3px solid rgba(245, 197, 66, 0.6);
+  animation: ringExpand 1.8s ease-out infinite;
+}
+@keyframes ringExpand {
+  0% { transform: scale(.8); opacity: .9; }
+  100% { transform: scale(1.38); opacity: 0; }
+}
+.mega-gift-btn {
+  position: relative;
+  z-index: 2;
+  background: linear-gradient(145deg, #DC2626, #991B1B);
+  border: 3px solid var(--xmas-gold);
+  border-radius: 28px;
+  padding: 20px 28px;
+  color: #fff;
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  box-shadow: 0 16px 40px rgba(198, 40, 40, 0.55);
+  animation: giftBounce 1.4s ease-in-out infinite;
+}
+.mega-gift-btn:hover { transform: scale(1.06); }
+.gift-ribbon-top { font-size: 28px; line-height: 1; }
+.gift-emoji { font-size: 68px; line-height: 1; filter: drop-shadow(0 6px 12px rgba(0,0,0,.35)); }
+.gift-tap-label {
+  background: var(--xmas-gold);
+  color: var(--xmas-dark);
+  font-size: 14px;
+  font-weight: 800;
+  padding: 6px 16px;
+  border-radius: 999px;
+  margin-top: 4px;
+}
+@keyframes giftBounce {
+  0%, 100% { transform: translateY(0) rotate(0deg); }
+  25% { transform: translateY(-9px) rotate(-2.5deg); }
+  75% { transform: translateY(-5px) rotate(2.5deg); }
+}
+.surprise-sound-hint { font-size: 13px; color: #CBD5E1; margin: 8px 0 0; }
+
+/* STAGE 2: WISH REVEAL STAGE */
+.wish-reveal-stage {
+  position: relative;
+  z-index: 45;
+  padding: 68px 14px 104px;
+  animation: revealFadeIn .75s ease both;
+}
+.wish-reveal-stage[hidden] { display: none; }
+@keyframes revealFadeIn { from { opacity: 0; transform: translateY(18px); } to { opacity: 1; transform: translateY(0); } }
+
+.viral-container {
+  width: 100%;
+  max-width: 600px;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.viral-hero-card, .viral-card-maker {
+  background: rgba(7, 27, 51, 0.8);
+  border: 2px solid rgba(245, 197, 66, 0.55);
+  border-radius: 24px;
+  padding: 26px 20px;
+  text-align: center;
+  box-shadow: 0 20px 52px rgba(0, 0, 0, 0.48);
+  backdrop-filter: blur(8px);
+}
+.festive-garland { font-size: 22px; letter-spacing: 4px; margin-bottom: 10px; }
+
+.viral-sender-banner { margin: 0 0 4px; font-size: clamp(1.9rem, 7vw, 2.9rem); line-height: 1.15; }
+.rainbow-name {
+  display: inline-block;
+  background: linear-gradient(90deg, #FDE047, #FFFFFF, #FCA5A5, #F5C542);
+  background-size: 220% auto;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  animation: shimmerText 3.2s linear infinite;
+  filter: drop-shadow(0 2px 10px rgba(245, 197, 66, 0.45));
+}
+@keyframes shimmerText { to { background-position: 220% center; } }
+
+.wishing-subline { font-size: 15px; color: #E2E8F0; margin: 0 0 12px; font-weight: 600; }
+
+.merry-title-animated {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: baseline;
+  gap: 8px;
+  margin-bottom: 20px;
+  font-family: Georgia, serif;
+  font-weight: 800;
+}
+.m-word { font-size: clamp(2rem, 8vw, 3.1rem); color: #FFFFFF; text-shadow: 0 4px 18px rgba(198,40,40,.85); animation: pulseGentle 2s ease-in-out infinite alternate; }
+.m-word.gold { color: var(--xmas-gold); text-shadow: 0 4px 20px rgba(245,197,66,.6); }
+.m-year { font-size: clamp(1.4rem, 5vw, 2rem); background: var(--xmas-red); color: #fff; padding: 3px 14px; border-radius: 999px; border: 2px solid var(--xmas-gold); }
+@keyframes pulseGentle { from { transform: scale(0.98); } to { transform: scale(1.03); } }
+
+/* Countdown */
+.countdown-box { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; max-width: 420px; margin: 0 auto 22px; }
+.cd-item { background: rgba(255,255,255,.1); border: 1px solid rgba(245,197,66,.45); border-radius: 12px; padding: 10px 6px; }
+.cd-item span { display: block; font-size: clamp(20px, 5vw, 26px); font-weight: 800; color: var(--xmas-gold); line-height: 1.1; }
+.cd-item small { font-size: 11px; color: #CBD5E1; text-transform: uppercase; }
+
+/* Properly Centered & Scaled Animated Christmas Tree */
+.viral-tree-wrap {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  margin: 4px auto 18px;
+}
+.viral-tree-svg {
+  width: min(230px, 62vw);
+  height: auto;
+  display: block;
+  margin: 0 auto;
+  filter: drop-shadow(0 12px 24px rgba(0, 0, 0, 0.45));
+}
+.tree-star { animation: pulseStar 1.8s ease-in-out infinite alternate; transform-origin: 140px 42px; }
+.ornament { animation: bulbGlow 1.4s ease-in-out infinite alternate; }
+.o2, .o5, .o7 { animation-delay: .45s; }
+.o3, .o6, .o8 { animation-delay: .9s; }
+@keyframes pulseStar { from { filter: drop-shadow(0 0 4px #F5C542); transform: scale(.95); } to { filter: drop-shadow(0 0 18px #F5C542); transform: scale(1.08); } }
+.santa-cheer-pill {
+  margin-top: 10px;
+  background: linear-gradient(90deg, #C62828, #14532D);
+  border: 1.5px solid var(--xmas-gold);
+  color: #fff;
+  padding: 6px 18px;
+  border-radius: 999px;
+  font-size: 13.5px;
+  font-weight: 700;
+}
+
+/* Wish / Shayari Box */
+.viral-wish-box {
+  background: rgba(255, 255, 255, 0.08);
+  border: 1.5px solid rgba(245, 197, 66, 0.4);
+  border-radius: 16px;
+  padding: 20px 16px;
+  margin-top: 8px;
+}
+.viral-wish-text {
+  font-size: clamp(1rem, 3.8vw, 1.18rem);
+  line-height: 1.65;
+  color: #FFFBEB;
+  margin: 0 0 16px;
+  font-weight: 600;
+}
+.wish-box-btns { display: flex; justify-content: center; gap: 8px; flex-wrap: wrap; }
+
+/* Greeting Card Maker & PNG Download */
+.viral-card-maker h2 { color: var(--xmas-gold); font-size: clamp(1.2rem, 4.5vw, 1.55rem); margin-bottom: 14px; }
+.theme-pills { display: flex; gap: 6px; flex-wrap: wrap; justify-content: center; margin-bottom: 16px; }
+.theme-pill {
+  background: rgba(255,255,255,.1);
+  border: 1px solid rgba(255,255,255,.25);
+  color: #E2E8F0;
+  padding: 6px 12px;
+  border-radius: 999px;
+  font-size: 12.5px;
+  font-weight: 700;
+  cursor: pointer;
+}
+.theme-pill.active, .theme-pill:hover { background: var(--xmas-gold); color: var(--xmas-dark); border-color: var(--xmas-gold); }
+.viral-canvas-wrap { display: flex; justify-content: center; margin-bottom: 16px; }
+#viralCardCanvas { width: 100%; max-width: 340px; height: auto; border-radius: 14px; box-shadow: 0 14px 36px rgba(0,0,0,.45); }
+.viral-download-row { display: flex; justify-content: center; }
+
+/* Buttons */
+.btn { display: inline-flex; align-items: center; justify-content: center; gap: 6px; padding: 10px 18px; border-radius: 999px; font-weight: 700; font-size: 14px; border: 2px solid transparent; cursor: pointer; transition: transform .15s; }
+.btn:hover { transform: translateY(-2px); }
+.btn-lg { padding: 13px 24px; font-size: 15px; }
+.btn-sm { padding: 7px 14px; font-size: 13px; }
+.btn-gold { background: var(--xmas-gold); color: var(--xmas-dark); }
+.btn-outline-light { background: rgba(255,255,255,.12); border-color: rgba(255,255,255,.45); color: #fff; }
+
+/* Adsterra & AdSense Containers */
+.ad-slot-container {
+  width: 100%;
+  max-width: 600px;
+  margin: 10px auto;
+  padding: 8px;
+  text-align: center;
+  border-radius: 12px;
+  background: rgba(255, 255, 255, 0.04);
+  overflow: hidden;
+}
+.ad-slot-label { display: block; font-size: 10px; text-transform: uppercase; letter-spacing: 1px; color: #94A3B8; margin-bottom: 4px; }
+.ad-slot-inner { display: flex; justify-content: center; align-items: center; overflow: hidden; }
+
+/* Sticky Bottom Viral Name & WhatsApp Bar */
+.sticky-viral-bar {
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  background: rgba(7, 27, 51, 0.96);
+  border-top: 2px solid var(--xmas-gold);
+  padding: 10px 12px;
+  z-index: 85;
+  box-shadow: 0 -8px 26px rgba(0, 0, 0, 0.5);
+}
+.sticky-viral-inner {
+  max-width: 600px;
+  margin: 0 auto;
+  display: flex;
+  gap: 8px;
+  align-items: center;
+}
+.sticky-viral-inner input {
+  flex: 1;
+  min-width: 0;
+  padding: 11px 14px;
+  border-radius: 999px;
+  border: 2px solid var(--xmas-gold);
+  background: #fff;
+  color: #071B33;
+  font-size: 14.5px;
+  font-weight: 700;
+  outline: none;
+}
+.btn-viral-go {
+  background: var(--xmas-red);
+  color: #fff;
+  border: none;
+  border-radius: 999px;
+  padding: 11px 16px;
+  font-weight: 800;
+  font-size: 14px;
+  cursor: pointer;
+  white-space: nowrap;
+}
+.btn-viral-wa {
+  background: #16A34A;
+  color: #fff;
+  border: none;
+  border-radius: 999px;
+  padding: 11px 14px;
+  font-weight: 800;
+  font-size: 14px;
+  cursor: pointer;
+  white-space: nowrap;
+}
+
+/* Toast */
+.toast {
+  position: fixed;
+  bottom: 78px;
+  left: 50%;
+  transform: translateX(-50%) translateY(16px);
+  background: #0F172A;
+  color: #fff;
+  border: 1.5px solid var(--xmas-gold);
+  padding: 10px 18px;
+  border-radius: 999px;
+  font-size: 13.5px;
+  font-weight: 700;
+  opacity: 0;
+  pointer-events: none;
+  transition: all .25s;
+  z-index: 120;
+  white-space: nowrap;
+}
+.toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+
+@media (prefers-reduced-motion: reduce) {
+  .flying-santa, .snowfall-canvas, .gift-pulse-ring { display: none !important; }
+  *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; }
+}
+
+
+/* === BATCH 8: MOBILE-PROOF WHATSAPP BAR, GAMES ARCADE & ENGAGEMENT WIDGETS === */
+.wish-reveal-stage { padding-bottom: 138px !important; }
+
+.inline-share-cta { margin-top: 18px; display: flex; flex-direction: column; gap: 10px; align-items: center; }
+.btn-wa-hero {
+  width: 100%;
+  background: linear-gradient(90deg, #16A34A, #22C55E);
+  color: #FFFFFF;
+  border: 2px solid #BBF7D0;
+  border-radius: 999px;
+  padding: 13px 20px;
+  font-size: 16px;
+  font-weight: 800;
+  cursor: pointer;
+  box-shadow: 0 8px 24px rgba(22, 163, 74, 0.45);
+  animation: pulseGentle 1.8s ease-in-out infinite alternate;
+}
+.inline-share-sub { display: flex; gap: 8px; flex-wrap: wrap; justify-content: center; width: 100%; }
+.btn-sub-share {
+  flex: 1;
+  min-width: 90px;
+  background: rgba(255, 255, 255, 0.12);
+  color: #fff;
+  border: 1px solid rgba(255, 255, 255, 0.32);
+  border-radius: 999px;
+  padding: 8px 12px;
+  font-size: 13px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+/* 2-Row Sticky Bottom Bar — 100% visible WhatsApp button on 320px+ phones */
+.sticky-viral-bar { padding: 8px 10px 10px; }
+.sticky-viral-stack {
+  max-width: 580px;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+}
+.sticky-row-1, .sticky-row-2 { display: flex; gap: 7px; width: 100%; align-items: center; }
+.sticky-row-1 input {
+  flex: 1;
+  min-width: 0;
+  padding: 9px 14px;
+  border-radius: 999px;
+  border: 2px solid var(--xmas-gold);
+  background: #fff;
+  color: #071B33;
+  font-size: 14px;
+  font-weight: 700;
+  outline: none;
+}
+.btn-viral-go {
+  flex-shrink: 0;
+  background: var(--xmas-red);
+  color: #fff;
+  border: none;
+  border-radius: 999px;
+  padding: 9px 16px;
+  font-weight: 800;
+  font-size: 14px;
+  cursor: pointer;
+}
+.btn-viral-wa {
+  flex: 1;
+  background: #16A34A;
+  color: #fff;
+  border: 1.5px solid #86EFAC;
+  border-radius: 999px;
+  padding: 10px 14px;
+  font-weight: 800;
+  font-size: 14.5px;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+}
+.btn-viral-copy {
+  flex-shrink: 0;
+  background: rgba(255,255,255,.14);
+  color: #fff;
+  border: 1.5px solid rgba(245,197,66,.6);
+  border-radius: 999px;
+  padding: 10px 14px;
+  font-size: 15px;
+  cursor: pointer;
+}
+
+/* Engagement Module Cards */
+.viral-module-card {
+  background: rgba(7, 27, 51, 0.82);
+  border: 2px solid rgba(245, 197, 66, 0.5);
+  border-radius: 22px;
+  padding: 22px 16px;
+  text-align: center;
+  box-shadow: 0 16px 42px rgba(0, 0, 0, 0.42);
+}
+.viral-module-card h2 { color: var(--xmas-gold); font-size: clamp(1.2rem, 4.5vw, 1.5rem); margin: 0 0 6px; }
+.mod-sub { font-size: 13.5px; color: #CBD5E1; margin: 0 0 14px; }
+
+/* Scratch Card */
+.scratch-wrap {
+  position: relative;
+  width: min(320px, 100%);
+  height: 150px;
+  margin: 0 auto;
+  border-radius: 14px;
+  overflow: hidden;
+  border: 2px solid var(--xmas-gold);
+  background: linear-gradient(135deg, #14532D, #065F46);
+  user-select: none;
+  touch-action: none;
+}
+.scratch-under {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 14px;
+  font-weight: 800;
+  font-size: 15px;
+  color: #FEF08A;
+  text-align: center;
+}
+#scratchCanvas { position: absolute; inset: 0; width: 100%; height: 100%; cursor: crosshair; touch-action: none; }
+
+/* Games Arcade Tabs & Panes */
+.game-tabs { display: flex; gap: 6px; flex-wrap: wrap; justify-content: center; margin-bottom: 16px; }
+.game-tab {
+  background: rgba(255,255,255,.1);
+  border: 1px solid rgba(255,255,255,.28);
+  color: #E2E8F0;
+  padding: 7px 12px;
+  border-radius: 999px;
+  font-size: 12.5px;
+  font-weight: 700;
+  cursor: pointer;
+}
+.game-tab.active { background: var(--xmas-red); color: #fff; border-color: var(--xmas-gold); }
+.game-pane { display: none; }
+.game-pane.active { display: block; }
+.arcade-hud {
+  display: flex;
+  justify-content: center;
+  gap: 14px;
+  flex-wrap: wrap;
+  margin-bottom: 10px;
+  font-size: 14px;
+  color: #FEF08A;
+}
+.cg-stage { background: #04101F; border: 1.5px solid rgba(245,197,66,.4); border-radius: 14px; overflow: hidden; display: flex; justify-content: center; }
+#catchGiftsCanvas { width: 100%; max-width: 480px; height: auto; touch-action: none; display: block; }
+.arcade-actions { display: flex; flex-direction: column; align-items: center; gap: 8px; margin-top: 12px; }
+.hud-hint { font-size: 12px; color: #CBD5E1; }
+
+/* Spin Wheel */
+.wheel-wrap { position: relative; display: inline-flex; justify-content: center; align-items: center; margin: 4px auto; }
+.wheel-pointer { position: absolute; top: -10px; left: 50%; transform: translateX(-50%); font-size: 26px; color: #F5C542; z-index: 5; text-shadow: 0 2px 6px rgba(0,0,0,.7); }
+#spinWheelCanvas { max-width: min(290px, 82vw); height: auto; border-radius: 50%; border: 4px solid #F5C542; box-shadow: 0 10px 30px rgba(0,0,0,.45); }
+
+/* Tap Santa 3x3 Reflex Grid */
+.tap-santa-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; max-width: 300px; margin: 0 auto; }
+.tap-hole {
+  aspect-ratio: 1;
+  border-radius: 16px;
+  border: 2px solid rgba(245,197,66,.45);
+  background: rgba(255,255,255,.08);
+  font-size: 38px;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: transform .1s, background .15s;
+}
+.tap-hole:active { transform: scale(.92); }
+.tap-hole.active-pop { background: rgba(198,40,40,.45); border-color: #F5C542; }
+
+/* Memory & Quiz inside dark theme */
+.memory-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; max-width: 340px; margin: 0 auto; }
+.mem-card { aspect-ratio: 1; border-radius: 12px; border: 2px solid var(--xmas-gold); background: var(--xmas-red); color: #fff; font-size: 26px; font-weight: 800; cursor: pointer; display: flex; align-items: center; justify-content: center; }
+.mem-card.flipped, .mem-card.matched { background: #FFFBEB; color: #071B33; }
+.quiz-options { display: grid; grid-template-columns: 1fr; gap: 8px; margin: 12px 0; }
+.quiz-opt-btn { padding: 11px 14px; border-radius: 10px; border: 1.5px solid rgba(255,255,255,.3); background: rgba(255,255,255,.1); color: #fff; font-weight: 700; cursor: pointer; text-align: left; }
+.quiz-opt-btn.correct { background: #16A34A; border-color: #86EFAC; }
+.quiz-opt-btn.wrong { background: #DC2626; border-color: #FCA5A5; }
+
+/* Mini Inputs & Result Boxes */
+.mini-input-row { display: flex; gap: 8px; max-width: 420px; margin: 0 auto; }
+.mini-input-row.two-col { display: grid; grid-template-columns: 1fr 1fr; }
+.mini-input-row input {
+  flex: 1;
+  min-width: 0;
+  padding: 10px 14px;
+  border-radius: 999px;
+  border: 1.5px solid var(--xmas-gold);
+  background: #fff;
+  color: #071B33;
+  font-size: 14px;
+  font-weight: 700;
+  outline: none;
+}
+.fun-result-box {
+  margin-top: 14px;
+  background: rgba(245, 197, 66, 0.14);
+  border: 1.5px solid var(--xmas-gold);
+  border-radius: 14px;
+  padding: 14px;
+  color: #FFFBEB;
+  font-size: 14.5px;
+  line-height: 1.55;
+}
+.mini-gallery-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; }
+.mini-gal-item { background: rgba(255,255,255,.06); border-radius: 12px; padding: 8px; }
+.mini-gal-item img { border-radius: 8px; width: 100%; aspect-ratio: 4/5; object-fit: cover; }
+.toast { bottom: 112px; }

@@ -1,0 +1,55 @@
+:root {
+  --adm-bg: #F1F5F9;
+  --adm-dark: #071B33;
+  --adm-red: #C62828;
+  --adm-green: #14532D;
+  --adm-gold: #F5C542;
+  --adm-border: #E2E8F0;
+}
+*, *::before, *::after { box-sizing: border-box; }
+body { margin: 0; font-family: system-ui, -apple-system, 'Segoe UI', sans-serif; background: var(--adm-bg); color: #0F172A; }
+a { color: var(--adm-red); text-decoration: none; }
+.admin-shell { display: flex; min-height: 100vh; }
+.admin-sidebar { width: 250px; background: var(--adm-dark); color: #E2E8F0; padding: 20px 14px; flex-shrink: 0; display: flex; flex-direction: column; }
+.admin-brand { color: var(--adm-gold); font-size: 18px; font-weight: 800; padding: 8px 12px 18px; border-bottom: 1px solid rgba(255,255,255,.12); margin-bottom: 12px; }
+.admin-nav { list-style: none; padding: 0; margin: 0; flex: 1; }
+.admin-nav a { display: block; color: #CBD5E1; padding: 10px 12px; border-radius: 8px; font-size: 14px; font-weight: 600; margin-bottom: 4px; }
+.admin-nav a:hover, .admin-nav a.active { background: var(--adm-red); color: #fff; }
+.admin-main { flex: 1; display: flex; flex-direction: column; min-width: 0; }
+.admin-topbar { background: #fff; border-bottom: 1px solid var(--adm-border); padding: 14px 24px; display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; }
+.admin-content { padding: 24px; max-width: 1280px; width: 100%; }
+.kpi-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; margin-bottom: 24px; }
+.kpi-card { background: #fff; border: 1px solid var(--adm-border); border-left: 4px solid var(--adm-red); border-radius: 12px; padding: 18px; }
+.kpi-card small { color: #64748B; font-weight: 600; text-transform: uppercase; font-size: 11px; }
+.kpi-card strong { display: block; font-size: 28px; margin-top: 6px; color: var(--adm-dark); }
+.panel { background: #fff; border: 1px solid var(--adm-border); border-radius: 12px; padding: 20px; margin-bottom: 20px; overflow-x: auto; }
+.panel h2, .panel h3 { margin-top: 0; }
+.grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+table { width: 100%; border-collapse: collapse; font-size: 14px; }
+th, td { text-align: left; padding: 10px 12px; border-bottom: 1px solid var(--adm-border); vertical-align: top; }
+th { background: #F8FAFC; font-weight: 700; color: #334155; }
+.form-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+.fg { margin-bottom: 14px; }
+.fg label { display: block; font-size: 13px; font-weight: 700; margin-bottom: 5px; }
+.fg input, .fg select, .fg textarea { width: 100%; padding: 9px 12px; border: 1px solid #CBD5E1; border-radius: 8px; font-family: inherit; font-size: 14px; }
+.btn { display: inline-flex; align-items: center; gap: 6px; padding: 9px 16px; border-radius: 8px; border: none; font-weight: 700; font-size: 13.5px; cursor: pointer; }
+.btn-primary { background: var(--adm-red); color: #fff; }
+.btn-green { background: var(--adm-green); color: #fff; }
+.btn-outline { background: #fff; border: 1px solid #CBD5E1; color: #0F172A; }
+.btn-danger { background: #DC2626; color: #fff; }
+.btn-sm { padding: 5px 10px; font-size: 12px; }
+.alert { padding: 12px 16px; border-radius: 8px; margin-bottom: 16px; font-weight: 600; font-size: 14px; }
+.alert-success { background: #DCFCE7; color: #14532D; border: 1px solid #86EFAC; }
+.alert-error { background: #FEE2E2; color: #991B1B; border: 1px solid #FCA5A5; }
+.badge { display: inline-block; padding: 2px 8px; border-radius: 999px; font-size: 11.5px; font-weight: 700; background: #E2E8F0; }
+.badge-green { background: #DCFCE7; color: #14532D; }
+.badge-amber { background: #FEF3C7; color: #92400E; }
+.badge-red { background: #FEE2E2; color: #991B1B; }
+.login-wrap { min-height: 100vh; display: flex; align-items: center; justify-content: center; background: linear-gradient(135deg, #071B33, #C62828); padding: 20px; }
+.login-card { background: #fff; border-radius: 16px; padding: 32px; width: 100%; max-width: 410px; box-shadow: 0 20px 50px rgba(0,0,0,.35); }
+@media (max-width: 900px) {
+  .admin-shell { flex-direction: column; }
+  .admin-sidebar { width: 100%; }
+  .kpi-grid { grid-template-columns: repeat(2, 1fr); }
+  .grid-2, .form-grid { grid-template-columns: 1fr; }
+}
